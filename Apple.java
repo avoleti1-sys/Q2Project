@@ -27,7 +27,7 @@ public class Apple {
 	public void drawApple(Graphics g, int x, int y) {
 		// Stem and leaf 
 		g.setColor(new Color(105, 65, 35));
-		g.fillRoundRect(x + 19, y - 14, 6, 21, 4, 4);
+		g.fillRect(x + 19, y - 14, 6, 21);
 
 		g.setColor(new Color(55, 145, 55));
 		int[] leafX = {x + 23, x + 42, x + 39, x + 25};
@@ -53,7 +53,7 @@ public class Apple {
     public void drawBadApple(Graphics g, int x, int y){
         // stem and leaves
 		g.setColor(new Color(75, 48, 30));
-		g.fillRoundRect(x + 19, y - 12, 6, 19, 4, 4);
+		g.fillRect(x + 19, y - 12, 6, 19);
 		g.setColor(new Color(105, 105, 45));
 		int[] leafX = {x + 23, x + 39, x + 43, x + 29};
 		int[] leafY = {y - 7, y - 16, y - 5, y - 1};
