@@ -37,11 +37,10 @@ public class Screen extends JPanel implements KeyListener {
 	@Override
 	public void paintComponent(Graphics g){
 		super.paintComponent(g);
+		drawMeadow(g);
 		
 		if (gameOff) {
-			g.setColor(new Color(235, 245, 220));
-			g.fillRect(0, 0, 800, 600);
-			g.setColor(new Color(45, 105, 50));
+			g.setColor(new Color(35, 85, 43));
 			g.setFont(new Font("Arial", Font.BOLD, 48));
 			g.drawString("Snake", 335, 220);
 			g.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -51,6 +50,45 @@ public class Screen extends JPanel implements KeyListener {
 			apple.drawApples(g);
 		}
 		
+	}
+
+	// draws a meadow with some flowers
+	private void drawMeadow(Graphics g) {
+		// Keep grass under the entire play area so the snake can travel anywhere.
+		g.setColor(new Color(105, 178, 87));
+		g.fillRect(0, 0, 800, 600);
+
+		// grass
+		g.setColor(new Color(116, 187, 94));
+		g.fillOval(-110, 90, 520, 250);
+		g.fillOval(370, 265, 600, 260);
+		g.setColor(new Color(95, 168, 79));
+		g.fillOval(110, 370, 500, 260);
+		g.fillOval(560, -120, 360, 330);
+
+		// draws 5 flowers
+		drawFlower(g, 85, 125, new Color(255, 255, 255), new Color(245, 205, 70));
+		drawFlower(g, 205, 535, new Color(255, 220, 235), new Color(245, 190, 55));
+		drawFlower(g, 365, 295, new Color(255, 255, 255), new Color(245, 205, 70));
+		drawFlower(g, 535, 530, new Color(255, 220, 235), new Color(245, 190, 55));
+		drawFlower(g, 700, 165, new Color(255, 255, 255), new Color(245, 205, 70));
+	}
+
+    //method to draw a flower
+	private void drawFlower(Graphics g, int x, int y, Color petals, Color center) {
+		g.setColor(new Color(48, 125, 55));
+		g.drawLine(x, y + 5, x, y + 35);
+		g.drawLine(x, y + 22, x - 8, y + 16);
+		g.drawLine(x, y + 27, x + 8, y + 21);
+
+		g.setColor(petals);
+		g.fillOval(x - 12, y - 8, 10, 10);
+		g.fillOval(x + 2, y - 8, 10, 10);
+		g.fillOval(x - 8, y - 15, 10, 10);
+		g.fillOval(x - 2, y - 15, 10, 10);
+		g.fillOval(x - 5, y - 3, 10, 10);
+		g.setColor(center);
+		g.fillOval(x - 4, y - 9, 8, 8);
 	}
 
 
