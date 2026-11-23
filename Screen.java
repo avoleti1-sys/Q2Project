@@ -12,6 +12,9 @@ public class Screen extends JPanel implements KeyListener {
 
 
 	private Apple apple;
+	private Flower[] flowers;
+	private Player1 player1;
+	private Player2 player2;
 	private boolean gameOn = false;
 	private boolean gameOff = true;
     
@@ -22,6 +25,14 @@ public class Screen extends JPanel implements KeyListener {
         setLayout(null);
         setFocusable(true);
 	    apple = new Apple();
+	    player1 = new Player1();
+	    player2 = new Player2();
+	    flowers = new Flower[5];
+	    flowers[0] = new Flower(85, 125, new Color(255, 255, 255), new Color(245, 205, 70));
+	    flowers[1] = new Flower(205, 535, new Color(255, 220, 235), new Color(245, 190, 55));
+	    flowers[2] = new Flower(365, 295, new Color(255, 255, 255), new Color(245, 205, 70));
+	    flowers[3] = new Flower(535, 530, new Color(255, 220, 235), new Color(245, 190, 55));
+	    flowers[4] = new Flower(700, 165, new Color(255, 255, 255), new Color(245, 205, 70));
 	    addKeyListener(this);
 	}
 	
@@ -41,13 +52,21 @@ public class Screen extends JPanel implements KeyListener {
 		
 		if (gameOff) {
 			g.setColor(new Color(35, 85, 43));
-			g.setFont(new Font("Arial", Font.BOLD, 48));
-			g.drawString("Snake", 335, 220);
+			g.setFont(new Font("Arial", Font.BOLD, 64));
+			g.drawString("Snake", 320, 115);
 			g.setFont(new Font("Arial", Font.PLAIN, 20));
-			g.drawString("Instructions", 285, 290);
-			g.drawString("Press the space bar to start", 275, 340);
+			g.drawString("Instructions", 344, 205);
+			g.setFont(new Font("Arial", Font.PLAIN, 16));
+			g.drawString("Player 1: move with W, A, S, D", 289, 245);
+			g.drawString("Player 2: move with the arrow keys", 278, 272);
+			g.drawString("Eat a regular apple to gain 1 point.", 276, 299);
+			g.drawString("Eat a rotten apple to lose 1 point.", 278, 326);
+			g.drawString("Play for 30 seconds, the highest score wins", 253, 353);
+			g.drawString("Press the space bar to start", 293, 405);
 		} else if (gameOn) {
 			apple.drawApples(g);
+			player1.draw(g);
+			player2.draw(g);
 		}
 		
 	}
@@ -66,29 +85,11 @@ public class Screen extends JPanel implements KeyListener {
 		g.fillOval(110, 370, 500, 260);
 		g.fillOval(560, -120, 360, 330);
 
-		// draws 5 flowers
-		drawFlower(g, 85, 125, new Color(255, 255, 255), new Color(245, 205, 70));
-		drawFlower(g, 205, 535, new Color(255, 220, 235), new Color(245, 190, 55));
-		drawFlower(g, 365, 295, new Color(255, 255, 255), new Color(245, 205, 70));
-		drawFlower(g, 535, 530, new Color(255, 220, 235), new Color(245, 190, 55));
-		drawFlower(g, 700, 165, new Color(255, 255, 255), new Color(245, 205, 70));
-	}
 
-    //method to draw a flower
-	private void drawFlower(Graphics g, int x, int y, Color petals, Color center) {
-		g.setColor(new Color(48, 125, 55));
-		g.drawLine(x, y + 5, x, y + 35);
-		g.drawLine(x, y + 22, x - 8, y + 16);
-		g.drawLine(x, y + 27, x + 8, y + 21);
-
-		g.setColor(petals);
-		g.fillOval(x - 12, y - 8, 10, 10);
-		g.fillOval(x + 2, y - 8, 10, 10);
-		g.fillOval(x - 8, y - 15, 10, 10);
-		g.fillOval(x - 2, y - 15, 10, 10);
-		g.fillOval(x - 5, y - 3, 10, 10);
-		g.setColor(center);
-		g.fillOval(x - 4, y - 9, 8, 8);
+		//for each loop that draws the flowers
+		for (Flower flower : flowers) {
+			flower.draw(g);
+		}
 	}
 
 

@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 // Draws an apple at the given position.
 public class Apple {
@@ -25,6 +26,11 @@ public class Apple {
 	}
 
 	public void drawApple(Graphics g, int x, int y) {
+		Graphics2D smallApple = (Graphics2D) g.create();
+		smallApple.translate(x * 0.35, y * 0.35);
+		smallApple.scale(0.65, 0.65);
+		g = smallApple;
+
 		// Stem and leaf 
 		g.setColor(new Color(105, 65, 35));
 		g.fillRect(x + 19, y - 14, 6, 21);
@@ -47,10 +53,16 @@ public class Apple {
 		// red highlight
 		g.setColor(new Color(255, 115, 115));
 		g.fillOval(x + 9, y + 10, 6, 15);
+		smallApple.dispose();
 	}
 
 
     public void drawBadApple(Graphics g, int x, int y){
+		Graphics2D smallApple = (Graphics2D) g.create();
+		smallApple.translate(x * 0.35, y * 0.35);
+		smallApple.scale(0.65, 0.65);
+		g = smallApple;
+
         // stem and leaves
 		g.setColor(new Color(75, 48, 30));
 		g.fillRect(x + 19, y - 12, 6, 19);
@@ -78,5 +90,6 @@ public class Apple {
 		g.fillOval(x + 10, y + 27, 8, 6);
 		g.setColor(new Color(54, 63, 34));
 		g.fillOval(x + 35, y + 21, 4, 4);
+		smallApple.dispose();
     }
 }
