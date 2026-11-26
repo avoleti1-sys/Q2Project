@@ -15,8 +15,11 @@ public class Screen extends JPanel implements KeyListener {
 	private Flower[] flowers;
 	private Player1 player1;
 	private Player2 player2;
+	private StopWatch watch;
+	private int timeRemaining = 30;
 	private boolean gameOn = false;
 	private boolean gameOff = true;
+	private boolean gameEnded = false;
     
 
 
@@ -27,6 +30,7 @@ public class Screen extends JPanel implements KeyListener {
 	    apple = new Apple();
 	    player1 = new Player1();
 	    player2 = new Player2();
+	    watch = new StopWatch();
 	    flowers = new Flower[5];
 	    flowers[0] = new Flower(85, 125, new Color(255, 255, 255), new Color(245, 205, 70));
 	    flowers[1] = new Flower(205, 535, new Color(255, 220, 235), new Color(245, 190, 55));
@@ -48,6 +52,12 @@ public class Screen extends JPanel implements KeyListener {
 	@Override
 	public void paintComponent(Graphics g){
 		super.paintComponent(g);
+		if (gameEnded) {
+			g.setColor(new Color(0, 0, 0));
+			g.fillRect(0, 0, getWidth(), getHeight());
+			return;
+		}
+
 		drawMeadow(g);
 		
 		if (gameOff) {
@@ -67,6 +77,9 @@ public class Screen extends JPanel implements KeyListener {
 			apple.drawApples(g);
 			player1.draw(g);
 			player2.draw(g);
+			g.setColor(new Color(0, 0, 0));
+			g.setFont(new Font("Arial", Font.BOLD, 24));
+			g.drawString("Time: " + timeRemaining, 20, 35);
 		}
 		
 	}
@@ -96,10 +109,30 @@ public class Screen extends JPanel implements KeyListener {
 
 
 	public void keyPressed(KeyEvent e) {
-		if (e.getKeyCode() == 32 && gameOff) {
+		if (e.getKeyCode() == 32 && gameOff && !gameEnded) {
 			gameOn = true;
 			gameOff = false;
+			timeRemaining = 30;
+			watch.start();
 			repaint();
+		} else if (gameOn) {
+			if (e.getKeyCode() == 87) {
+				player1.setDirection(0, -1);
+			} else if (e.getKeyCode() == 65) {
+				player1.setDirection(-1, 0);
+			} else if (e.getKeyCode() == 83) {
+				player1.setDirection(0, 1);
+			} else if (e.getKeyCode() == 68) {
+				player1.setDirection(1, 0);
+			} else if (e.getKeyCode() == 38) {
+				player2.setDirection(0, -1);
+			} else if (e.getKeyCode() == 37) {
+				player2.setDirection(-1, 0);
+			} else if (e.getKeyCode() == 40) {
+				player2.setDirection(0, 1);
+			} else if (e.getKeyCode() == 39) {
+				player2.setDirection(1, 0);
+			}
 		}
 	}
 
@@ -110,15 +143,32 @@ public class Screen extends JPanel implements KeyListener {
 	// Method runs continuously to simulate object movement
 	public void animate(){
 		while(true){
-			//wait for .01 second
+			// Wait for .1 second between movement updates.
 			try {
-			    Thread.sleep(10);
+			    Thread.sleep(100);
 			} catch(InterruptedException ex) {
 			    Thread.currentThread().interrupt();
 			}
 			
 			// Add move methods here
-
+			if (gameOn) {
+				if (watch.hasTimePassed(30)) {
+					timeRemaining = 0;
+					gameOn = false;
+					gameOff = true;
+					gameEnded = true;
+				} else {
+					for (int second = 1; second < 30; second++) {
+						if (watch.hasTimePassed(second)) {
+							timeRemaining = 30 - second;
+						} else {
+							break;
+						}
+					}
+					player1.move();
+					player2.move();
+				}
+			}
 
 			//repaint the graphics drawn
 			repaint();
@@ -126,7 +176,5 @@ public class Screen extends JPanel implements KeyListener {
 
 
 	}
-	
-	
-	
+
 }

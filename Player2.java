@@ -2,19 +2,48 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Player2 {
-	public void draw(Graphics g) {
-		// Draw Player 2 as a red snake, with its head at the right.
-		g.setColor(new Color(190, 35, 35));
-		g.fillRoundRect(580, 450, 30, 30, 8, 8);
-		g.fillRoundRect(610, 450, 30, 30, 8, 8);
-		g.fillRoundRect(640, 450, 30, 30, 8, 8);
-		g.fillRoundRect(670, 450, 30, 30, 8, 8);
+	private int[] segmentX = {670, 640, 610, 580};
+	private int[] segmentY = {450, 450, 450, 450};
+	private int directionX = 1;
+	private int directionY = 0;
+	private int segmentSize = 30;
 
-		g.setColor(Color.WHITE);
-		g.fillOval(687, 456, 7, 7);
-		g.fillOval(687, 467, 7, 7);
-		g.setColor(Color.BLACK);
-		g.fillOval(689, 458, 3, 3);
-		g.fillOval(689, 469, 3, 3);
+	public void setDirection(int x, int y) {
+		if (x == -directionX && y == -directionY) {
+			return;
+		}
+		directionX = x;
+		directionY = y;
+	}
+
+	public void move() {
+		int nextX = segmentX[0] + directionX * segmentSize;
+		int nextY = segmentY[0] + directionY * segmentSize;
+
+		if (nextX < 0 || nextX + segmentSize > 800
+				|| nextY < 0 || nextY + segmentSize > 600) {
+			return;
+		}
+
+		for (int i = segmentX.length - 1; i > 0; i--) {
+			segmentX[i] = segmentX[i - 1];
+			segmentY[i] = segmentY[i - 1];
+		}
+		segmentX[0] = nextX;
+		segmentY[0] = nextY;
+	}
+
+	public void draw(Graphics g) {
+		g.setColor(new Color(190, 35, 35));
+		for (int i = 0; i < segmentX.length; i++) {
+			g.fillRect(segmentX[i], segmentY[i], segmentSize, segmentSize);
+		}
+
+		g.setColor(new Color(255, 255, 255));
+		g.fillOval(segmentX[0] + 17, segmentY[0] + 6, 7, 7);
+		g.fillOval(segmentX[0] + 17, segmentY[0] + 17, 7, 7);
+		g.setColor(new Color(0, 0, 0));
+		g.fillOval(segmentX[0] + 19, segmentY[0] + 8, 3, 3);
+		g.fillOval(segmentX[0] + 19, segmentY[0] + 19, 3, 3);
 	}
 }
