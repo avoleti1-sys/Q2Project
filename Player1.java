@@ -44,4 +44,22 @@ public class Player1 {
 		g.fillOval(segmentX[0] + 8, segmentY[0] + 8, 3, 3);
 		g.fillOval(segmentX[0] + 8, segmentY[0] + 19, 3, 3);
 	}
+
+	public void grow() {
+		//new arrays +1
+		int[] newX = new int[segmentX.length + 1];
+		int[] newY = new int[segmentY.length + 1];
+
+		//replaces the old segments
+		for (int i =0; i < segmentX.length; i++ ){
+			newX[i] = segmentX[i];
+			newY[i] = segmentY[i];
+		}
+
+		//replaces the old array
+		segmentX = newX;
+		segmentY = newY;
+
+	}
+
 }
