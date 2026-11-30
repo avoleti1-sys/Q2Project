@@ -1,6 +1,5 @@
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 
 // Draws an apple at the given position.
 public class Apple {
@@ -26,70 +25,58 @@ public class Apple {
 	}
 
 	public void drawApple(Graphics g, int x, int y) {
-		Graphics2D smallApple = (Graphics2D) g.create();
-		smallApple.translate(x * 0.35, y * 0.35);
-		smallApple.scale(0.65, 0.65);
-		g = smallApple;
-
 		// Stem and leaf 
 		g.setColor(new Color(105, 65, 35));
-		g.fillRect(x + 19, y - 14, 6, 21);
+		g.fillRect(x + 12, y - 9, 4, 14);
 
 		g.setColor(new Color(55, 145, 55));
-		int[] leafX = {x + 23, x + 42, x + 39, x + 25};
-		int[] leafY = {y - 9, y - 19, y - 7, y - 3};
+		int[] leafX = {x + 15, x + 27, x + 25, x + 16};
+		int[] leafY = {y - 6, y - 12, y - 5, y - 2};
 		g.fillPolygon(leafX, leafY, 4);
 		g.setColor(new Color(35, 105, 40));
-		g.drawLine(x + 25, y - 5, x + 38, y - 14);
+		g.drawLine(x + 16, y - 3, x + 25, y - 9);
 
 		// apple body
 		g.setColor(new Color(205, 25, 35));
-		g.fillOval(x, y, 30, 39);
-		g.fillOval(x + 21, y, 30, 39);
-		int[] bodyX = {x + 5, x + 46, x + 40, x + 26, x + 11};
-		int[] bodyY = {y + 22, y + 22, y + 42, y + 49, y + 42};
+		g.fillOval(x, y, 20, 25);
+		g.fillOval(x + 14, y, 20, 25);
+		int[] bodyX = {x + 3, x + 30, x + 26, x + 17, x + 7};
+		int[] bodyY = {y + 14, y + 14, y + 27, y + 32, y + 27};
 		g.fillPolygon(bodyX, bodyY, 5);
 
 		// red highlight
 		g.setColor(new Color(255, 115, 115));
-		g.fillOval(x + 9, y + 10, 6, 15);
-		smallApple.dispose();
+		g.fillOval(x + 6, y + 6, 4, 10);
 	}
 
 
     public void drawBadApple(Graphics g, int x, int y){
-		Graphics2D smallApple = (Graphics2D) g.create();
-		smallApple.translate(x * 0.35, y * 0.35);
-		smallApple.scale(0.65, 0.65);
-		g = smallApple;
-
         // stem and leaves
 		g.setColor(new Color(75, 48, 30));
-		g.fillRect(x + 19, y - 12, 6, 19);
+		g.fillRect(x + 12, y - 8, 4, 12);
 		g.setColor(new Color(105, 105, 45));
-		int[] leafX = {x + 23, x + 39, x + 43, x + 29};
-		int[] leafY = {y - 7, y - 16, y - 5, y - 1};
+		int[] leafX = {x + 15, x + 25, x + 28, x + 19};
+		int[] leafY = {y - 5, y - 10, y - 3, y - 1};
 		g.fillPolygon(leafX, leafY, 4);
 		g.setColor(new Color(72, 76, 35));
-		g.drawLine(x + 25, y - 4, x + 40, y - 12);
+		g.drawLine(x + 16, y - 3, x + 26, y - 8);
 
 		// The apple body 
 		g.setColor(new Color(112, 91, 43));
-		g.fillOval(x, y, 30, 39);
-		g.fillOval(x + 21, y, 30, 39);
-		int[] bodyX = {x + 5, x + 46, x + 40, x + 26, x + 11};
-		int[] bodyY = {y + 22, y + 22, y + 42, y + 49, y + 42};
+		g.fillOval(x, y, 20, 25);
+		g.fillOval(x + 14, y, 20, 25);
+		int[] bodyX = {x + 3, x + 30, x + 26, x + 17, x + 7};
+		int[] bodyY = {y + 14, y + 14, y + 27, y + 32, y + 27};
 		g.fillPolygon(bodyX, bodyY, 5);
 
 		// rotten spots
 		g.setColor(new Color(73, 67, 35));
-		g.fillOval(x + 7, y + 11, 11, 8);
-		g.fillOval(x + 30, y + 8, 13, 10);
-		g.fillOval(x + 21, y + 29, 17, 11);
+		g.fillOval(x + 5, y + 7, 7, 5);
+		g.fillOval(x + 19, y + 5, 8, 7);
+		g.fillOval(x + 14, y + 19, 11, 7);
 		g.setColor(new Color(145, 119, 57));
-		g.fillOval(x + 10, y + 27, 8, 6);
+		g.fillOval(x + 6, y + 18, 5, 4);
 		g.setColor(new Color(54, 63, 34));
-		g.fillOval(x + 35, y + 21, 4, 4);
-		smallApple.dispose();
+		g.fillOval(x + 23, y + 14, 3, 3);
     }
 }

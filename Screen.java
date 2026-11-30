@@ -67,8 +67,8 @@ public class Screen extends JPanel implements KeyListener {
 			g.setFont(new Font("Arial", Font.PLAIN, 20));
 			g.drawString("Instructions", 344, 205);
 			g.setFont(new Font("Arial", Font.PLAIN, 16));
-			g.drawString("Player 1: move with W, A, S, D", 289, 245);
-			g.drawString("Player 2: move with the arrow keys", 278, 272);
+			g.drawString("Green snake: move with W, A, S, D", 280, 245);
+			g.drawString("Red snake: move with the arrow keys", 280, 272);
 			g.drawString("Eat a regular apple to gain 1 point.", 276, 299);
 			g.drawString("Eat a rotten apple to lose 1 point.", 278, 326);
 			g.drawString("Play for 30 seconds, the highest score wins", 253, 353);
