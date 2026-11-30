@@ -10,6 +10,8 @@ public class SnakeGame {
 	private Player2 player2;
 	private StopWatch watch;
 	private int timeRemaining;
+	private int player1Score;
+	private int player2Score;
 	private boolean gameOn;
 	private boolean gameOff;
 	private boolean gameEnded;
@@ -20,6 +22,8 @@ public class SnakeGame {
 		player2 = new Player2();
 		watch = new StopWatch();
 		timeRemaining = 30;
+		player1Score = 0;
+		player2Score = 0;
 		gameOn = false;
 		gameOff = true;
 		gameEnded = false;
@@ -101,6 +105,8 @@ public class SnakeGame {
 			g.setColor(new Color(0, 0, 0));
 			g.setFont(new Font("Arial", Font.BOLD, 24));
 			g.drawString("Time: " + timeRemaining, 20, 35);
+			g.drawString("Green Score: " + player1Score, 20, 65);
+			g.drawString("Red Score: " + player2Score, 600, 65);
 		}
 	}
 }
