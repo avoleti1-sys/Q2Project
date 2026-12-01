@@ -2,12 +2,14 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Player2 {
+	// Segment 0 is the head; the snake starts on the right side moving right.
 	private int[] segmentX = {670, 640, 610, 580};
 	private int[] segmentY = {450, 450, 450, 450};
 	private int directionX = 1;
 	private int directionY = 0;
 	private int segmentSize = 30;
 
+	// Change direction unless the new direction points directly backward.
 	public void setDirection(int x, int y) {
 		if (x == -directionX && y == -directionY) {
 			return;
@@ -16,10 +18,12 @@ public class Player2 {
 		directionY = y;
 	}
 
+	// Move the head and shift the other segments to follow it.
 	public void move() {
 		int nextX = segmentX[0] + directionX * segmentSize;
 		int nextY = segmentY[0] + directionY * segmentSize;
 
+		// Keep the snake inside the game area.
 		if (nextX < 0 || nextX + segmentSize > 800
 				|| nextY < 0 || nextY + segmentSize > 600) {
 			return;
@@ -33,6 +37,7 @@ public class Player2 {
 		segmentY[0] = nextY;
 	}
 
+	// Draw the red body segments and eyes on the head.
 	public void draw(Graphics g) {
 		g.setColor(new Color(190, 35, 35));
 		for (int i = 0; i < segmentX.length; i++) {

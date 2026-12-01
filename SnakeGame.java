@@ -3,8 +3,9 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 
-// Holds the game state and controls the game rules.
+// Stores the game state and runs the game logic.
 public class SnakeGame {
+	// Game objects and current timer, scores, and game state.
 	private Apple apples;
 	private Player1 player1;
 	private Player2 player2;
@@ -16,6 +17,7 @@ public class SnakeGame {
 	private boolean gameOff;
 	private boolean gameEnded;
 
+	// Create the game objects and set the game to its start screen.
 	public SnakeGame() {
 		apples = new Apple();
 		player1 = new Player1();
@@ -29,6 +31,7 @@ public class SnakeGame {
 		gameEnded = false;
 	}
 
+	// Start the game with Space, or set a player's direction from a key code.
 	public void handleKeyPress(int keyCode) {
 		if (keyCode == 32 && gameOff && !gameEnded) {
 			gameOn = true;
@@ -56,6 +59,7 @@ public class SnakeGame {
 		}
 	}
 
+	// Update the countdown and move both snakes while the game is running.
 	public void update() {
 		if (!gameOn) {
 			return;
@@ -81,6 +85,7 @@ public class SnakeGame {
 		player2.move();
 	}
 
+	// Draw the start screen, game elements and timer, and end screen
 	public void draw(Graphics g) {
 		if (gameEnded) {
 			g.setColor(new Color(0, 0, 0));
@@ -106,7 +111,7 @@ public class SnakeGame {
 			g.setFont(new Font("Arial", Font.BOLD, 24));
 			g.drawString("Time: " + timeRemaining, 20, 35);
 			g.drawString("Green Score: " + player1Score, 20, 65);
-			g.drawString("Red Score: " + player2Score, 600, 65);
+			g.drawString("Red Score: " + player2Score, 20, 95);
 		}
 	}
 }

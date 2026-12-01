@@ -5,11 +5,13 @@ import java.awt.Dimension;
 import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
-// Draws the game screen and forwards keyboard input to SnakeGame.
+// Displays the game and forwards keyboard input to SnakeGame.
 public class Screen extends JPanel implements KeyListener {
+	// SnakeGame handles game state; flowers and meadow are screen decorations.
 	private SnakeGame game;
 	private Flower[] flowers;
 
+	// Set up the game, decorative flowers, and keyboard listener.
 	public Screen() {
 		setLayout(null);
 		setFocusable(true);
@@ -32,12 +34,14 @@ public class Screen extends JPanel implements KeyListener {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		drawMeadow(g);
+		// Draw each flower, then ask SnakeGame to draw its current screen.
 		for (Flower flower : flowers) {
 			flower.draw(g);
 		}
 		game.draw(g);
 	}
 
+	// Draw the grass background.
 	private void drawMeadow(Graphics g) {
 		g.setColor(new Color(105, 178, 87));
 		g.fillRect(0, 0, 800, 600);
@@ -51,6 +55,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	@Override
 	public void keyPressed(KeyEvent e) {
+		// Pass the pressed key to the game logic and redraw the screen.
 		game.handleKeyPress(e.getKeyCode());
 		repaint();
 	}
@@ -69,6 +74,7 @@ public class Screen extends JPanel implements KeyListener {
 				Thread.currentThread().interrupt();
 				break;
 			}
+			// Update game state, then repaint to show the latest positions.
 			game.update();
 			repaint();
 		}

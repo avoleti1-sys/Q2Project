@@ -3,11 +3,13 @@ import java.awt.Graphics;
 
 // Draws an apple at the given position.
 public class Apple {
+	// Store the locations of five regular apples and five rotten apples.
 	private int[] appleX = new int[5];
 	private int[] appleY = new int[5];
 	private int[] badAppleX = new int[5];
 	private int[] badAppleY = new int[5];
 
+	// Pick random positions for all the apples when the game is created.
 	public Apple() {
 		for (int i = 0; i < appleX.length; i++) {
 			appleX[i] = (int) (Math.random() * 749);
@@ -17,6 +19,7 @@ public class Apple {
 		}
 	}
 
+	// Draw every regular apple and rotten apple.
 	public void drawApples(Graphics g) {
 		for (int i = 0; i < appleX.length; i++) {
 			drawApple(g, appleX[i], appleY[i]);
@@ -24,6 +27,7 @@ public class Apple {
 		}
 	}
 
+	// Draw a red apple with its stem, leaf, and highlight.
 	public void drawApple(Graphics g, int x, int y) {
 		// Stem and leaf 
 		g.setColor(new Color(105, 65, 35));
@@ -50,7 +54,8 @@ public class Apple {
 	}
 
 
-    public void drawBadApple(Graphics g, int x, int y){
+	// Draw a rotten apple with brown coloring and spots.
+	public void drawBadApple(Graphics g, int x, int y){
         // stem and leaves
 		g.setColor(new Color(75, 48, 30));
 		g.fillRect(x + 12, y - 8, 4, 12);
