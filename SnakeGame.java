@@ -7,6 +7,7 @@ import java.awt.event.KeyEvent;
 public class SnakeGame {
 	// Game objects and current timer, scores, and game state.
 	private Apple apples;
+	private Flower[] flowers;
 	private Player1 player1;
 	private Player2 player2;
 	private StopWatch watch;
@@ -21,6 +22,12 @@ public class SnakeGame {
 	// Create the game objects and set the game to its start screen.
 	public SnakeGame() {
 		apples = new Apple();
+		flowers = new Flower[5];
+		flowers[0] = new Flower(85, 125, new Color(255, 255, 255), new Color(245, 205, 70));
+		flowers[1] = new Flower(205, 535, new Color(255, 220, 235), new Color(245, 190, 55));
+		flowers[2] = new Flower(365, 295, new Color(255, 255, 255), new Color(245, 205, 70));
+		flowers[3] = new Flower(535, 530, new Color(255, 220, 235), new Color(245, 190, 55));
+		flowers[4] = new Flower(700, 165, new Color(255, 255, 255), new Color(245, 205, 70));
 		player1 = new Player1();
 		player2 = new Player2();
 		watch = new StopWatch();
@@ -88,10 +95,18 @@ public class SnakeGame {
 
 	// Draw the start screen, game elements and timer, and end screen
 	public void draw(Graphics g) {
+		drawMeadow(g);
 		if (gameEnded) {
 			g.setColor(new Color(0, 0, 0));
 			g.fillRect(0, 0, 800, 600);
-		} else if (gameOff) {
+			return;
+		}
+
+		for (Flower flower : flowers) {
+			flower.draw(g);
+		}
+
+		if (gameOff) {
 			g.setColor(new Color(35, 85, 43));
 			g.setFont(new Font("Arial", Font.BOLD, 64));
 			g.drawString("Snake", 320, 115);
@@ -114,5 +129,17 @@ public class SnakeGame {
 			g.drawString("Green Score: " + player1Score, 20, 65);
 			g.drawString("Red Score: " + player2Score, 20, 95);
 		}
+	}
+
+	// Draw the grass background behind the flowers and game objects.
+	private void drawMeadow(Graphics g) {
+		g.setColor(new Color(105, 178, 87));
+		g.fillRect(0, 0, 800, 600);
+		g.setColor(new Color(116, 187, 94));
+		g.fillOval(-110, 90, 520, 250);
+		g.fillOval(370, 265, 600, 260);
+		g.setColor(new Color(95, 168, 79));
+		g.fillOval(110, 370, 500, 260);
+		g.fillOval(560, -120, 360, 330);
 	}
 }
