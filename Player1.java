@@ -63,12 +63,24 @@ public class Player1 {
 			newY[i] = segmentY[i];
 		}
 
+		//new tail
+		newX[newX.length - 1] = segmentX[segmentX.length - 1];
+		newY[newY.length - 1] = segmentY[segmentY.length - 1];
+
 		// Use the larger arrays for the snake's body.
 		segmentX = newX;
 		segmentY = newY;
 
 	}
 
+	//checks the location of the head
+	public int getHeadX() {
+		return segmentX[0];
+	}
+
+	public int getHeadY() {
+		return segmentY[0];
+	}
 
 
     

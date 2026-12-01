@@ -16,6 +16,7 @@ public class SnakeGame {
 	private boolean gameOn;
 	private boolean gameOff;
 	private boolean gameEnded;
+	
 
 	// Create the game objects and set the game to its start screen.
 	public SnakeGame() {

@@ -84,4 +84,20 @@ public class Apple {
 		g.setColor(new Color(54, 63, 34));
 		g.fillOval(x + 23, y + 14, 3, 3);
     }
+
+	public boolean checkAppleEat(int headX, int headY, int snakeSize) {
+		for (int i = 0; i < appleX.length; i++) {
+			//checks for collision
+			if (headX < appleX[i] + 34 && headX + snakeSize > appleX[i] && 
+				headY < appleY[i] + 25 && headY + snakeSize > appleY[i]) {
+				
+				//puts a new apple in a new respawn location
+				appleX[i] = (int) (Math.random() * 749);
+				appleY[i] = 19 + (int) (Math.random() * 532);
+				return true;
+			}
+		}
+		return false;
+	}
+
 }
