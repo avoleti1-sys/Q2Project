@@ -3,12 +3,24 @@ import java.awt.Graphics;
 
 public class Player1 {
 	// Segment 0 is the head; each index stores one segment's position.
-	private int[] segmentX = {100, 130, 160, 190};
-	private int[] segmentY = {100, 100, 100, 100};
-	// The snake starts moving left, one 30-pixel segment at a time.
-	private int directionX = -1;
+	private int[] segmentX;
+	private int[] segmentY;
+	private int directionX;
 	private int directionY = 0;
 	private int segmentSize = 30;
+	private Color snakeColor;
+
+	// Set up a snake with a starting position, direction, and color.
+	public Player1(int startX, int startY, int directionX, Color snakeColor) {
+		this.directionX = directionX;
+		this.snakeColor = snakeColor;
+		segmentX = new int[4];
+		segmentY = new int[4];
+		for (int i = 0; i < segmentX.length; i++) {
+			segmentX[i] = startX - i * directionX * segmentSize;
+			segmentY[i] = startY;
+		}
+	}
 
 	// Set the direction, ignoring a turn directly back into the snake's body.
 	public void setDirection(int x, int y) {
@@ -37,18 +49,46 @@ public class Player1 {
 		segmentY[0] = nextY;
 	}
 
-	// Draw the green body segments and eyes on the head.
+	// Check whether the head touches an apple, move it, and return its point value.
+	public int checkAppleEat(Apple apples) {
+		for (int i = 0; i < 5; i++) {
+			int appleX = apples.getAppleX(i, false);
+			int appleY = apples.getAppleY(i, false);
+			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX
+					&& segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
+				apples.moveApple(i, false);
+				return 1;
+			}
+		}
+
+		for (int i = 0; i < 5; i++) {
+			int appleX = apples.getAppleX(i, true);
+			int appleY = apples.getAppleY(i, true);
+			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX
+					&& segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
+				apples.moveApple(i, true);
+				return -1;
+			}
+		}
+		return 0;
+	}
+
+	// Draw this snake's body segments and eyes on the head.
 	public void draw(Graphics g) {
-		g.setColor(new Color(20, 120, 45));
+		g.setColor(snakeColor);
 		for (int i = 0; i < segmentX.length; i++)
 			g.fillRect(segmentX[i], segmentY[i], segmentSize, segmentSize);
 
+		int eyeX = 6;
+		if (directionX == 1) {
+			eyeX = 17;
+		}
 		g.setColor(new Color(255, 255, 255));
-		g.fillOval(segmentX[0] + 6, segmentY[0] + 6, 7, 7);
-		g.fillOval(segmentX[0] + 6, segmentY[0] + 17, 7, 7);
+		g.fillOval(segmentX[0] + eyeX, segmentY[0] + 6, 7, 7);
+		g.fillOval(segmentX[0] + eyeX, segmentY[0] + 17, 7, 7);
 		g.setColor(new Color(0, 0, 0));
-		g.fillOval(segmentX[0] + 8, segmentY[0] + 8, 3, 3);
-		g.fillOval(segmentX[0] + 8, segmentY[0] + 19, 3, 3);
+		g.fillOval(segmentX[0] + eyeX + 2, segmentY[0] + 8, 3, 3);
+		g.fillOval(segmentX[0] + eyeX + 2, segmentY[0] + 19, 3, 3);
 	}
 
 
@@ -63,9 +103,10 @@ public class Player1 {
 			newY[i] = segmentY[i];
 		}
 
-		//new tail
-		newX[newX.length - 1] = segmentX[segmentX.length - 1];
-		newY[newY.length - 1] = segmentY[segmentY.length - 1];
+		// Place the added segment behind the current tail.
+		int tail = segmentX.length - 1;
+		newX[newX.length - 1] = 2 * segmentX[tail] - segmentX[tail - 1];
+		newY[newY.length - 1] = 2 * segmentY[tail] - segmentY[tail - 1];
 
 		// Use the larger arrays for the snake's body.
 		segmentX = newX;

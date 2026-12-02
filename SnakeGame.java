@@ -9,7 +9,7 @@ public class SnakeGame {
 	private Apple apples;
 	private Flower[] flowers;
 	private Player1 player1;
-	private Player2 player2;
+	private Player1 player2;
 	private StopWatch watch;
 	private int timeRemaining;
 	private int player1Score;
@@ -28,8 +28,8 @@ public class SnakeGame {
 		flowers[2] = new Flower(365, 295, new Color(255, 255, 255), new Color(245, 205, 70));
 		flowers[3] = new Flower(535, 530, new Color(255, 220, 235), new Color(245, 190, 55));
 		flowers[4] = new Flower(700, 165, new Color(255, 255, 255), new Color(245, 205, 70));
-		player1 = new Player1();
-		player2 = new Player2();
+		player1 = new Player1(100, 100, -1, new Color(20, 120, 45));
+		player2 = new Player1(670, 450, 1, new Color(190, 35, 35));
 		watch = new StopWatch();
 		timeRemaining = 30;
 		player1Score = 0;
@@ -91,6 +91,18 @@ public class SnakeGame {
 
 		player1.move();
 		player2.move();
+
+		int points = player1.checkAppleEat(apples);
+		if (points != 0) {
+			player1.grow();
+			player1Score += points;
+		}
+
+		points = player2.checkAppleEat(apples);
+		if (points != 0) {
+			player2.grow();
+			player2Score += points;
+		}
 	}
 
 	// Draw the start screen, game elements and timer, and end screen

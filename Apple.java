@@ -85,19 +85,38 @@ public class Apple {
 		g.fillOval(x + 23, y + 14, 3, 3);
     }
 
-	public boolean checkAppleEat(int headX, int headY, int snakeSize) {
-		for (int i = 0; i < appleX.length; i++) {
-			//checks for collision
-			if (headX < appleX[i] + 34 && headX + snakeSize > appleX[i] && 
-				headY < appleY[i] + 25 && headY + snakeSize > appleY[i]) {
-				
-				//puts a new apple in a new respawn location
-				appleX[i] = (int) (Math.random() * 749);
-				appleY[i] = 19 + (int) (Math.random() * 532);
-				return true;
-			}
+	// Return one coordinate for a regular or rotten apple.
+	public int getAppleX(int index, boolean rotten) {
+		if (rotten) {
+			return badAppleX[index];
 		}
-		return false;
+		return appleX[index];
+	}
+
+	public int getAppleY(int index, boolean rotten) {
+		if (rotten) {
+			return badAppleY[index];
+		}
+		return appleY[index];
+	}
+
+	// Give the eaten apple a new random position.
+	public void moveApple(int index, boolean rotten) {
+		int x = (int) (Math.random() * 749);
+		int y = 19 + (int) (Math.random() * 532);
+		if (rotten) {
+			if (x == badAppleX[index] && y == badAppleY[index]) {
+				x = (x + 1) % 749;
+			}
+			badAppleX[index] = x;
+			badAppleY[index] = y;
+		} else {
+			if (x == appleX[index] && y == appleY[index]) {
+				x = (x + 1) % 749;
+			}
+			appleX[index] = x;
+			appleY[index] = y;
+		}
 	}
 
 }
