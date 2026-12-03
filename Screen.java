@@ -49,7 +49,7 @@ public class Screen extends JPanel implements KeyListener {
 				Thread.currentThread().interrupt();
 				break;
 			}
-			// Update game state, then repaint to show the latest positions.
+			// update game to check for collisions
 			game.update();
 			repaint();
 		}

@@ -54,8 +54,7 @@ public class Player1 {
 		for (int i = 0; i < 5; i++) {
 			int appleX = apples.getAppleX(i, false);
 			int appleY = apples.getAppleY(i, false);
-			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX
-					&& segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
+			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX && segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
 				apples.moveApple(i, false);
 				return 1;
 			}
@@ -64,8 +63,7 @@ public class Player1 {
 		for (int i = 0; i < 5; i++) {
 			int appleX = apples.getAppleX(i, true);
 			int appleY = apples.getAppleY(i, true);
-			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX
-					&& segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
+			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX && segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
 				apples.moveApple(i, true);
 				return -1;
 			}
@@ -73,7 +71,7 @@ public class Player1 {
 		return 0;
 	}
 
-	// Draw this snake's body segments and eyes on the head.
+	// draws entire snake
 	public void draw(Graphics g) {
 		g.setColor(snakeColor);
 		for (int i = 0; i < segmentX.length; i++)
@@ -92,7 +90,7 @@ public class Player1 {
 	}
 
 
-	// Increase the snake's length by copying its positions into larger arrays.
+	//increase snakes length
 	public void grow() {
 		int[] newX = new int[segmentX.length + 1];
 		int[] newY = new int[segmentY.length + 1];
@@ -103,18 +101,18 @@ public class Player1 {
 			newY[i] = segmentY[i];
 		}
 
-		// Place the added segment behind the current tail.
+		// add another segment behind the tail
 		int tail = segmentX.length - 1;
 		newX[newX.length - 1] = 2 * segmentX[tail] - segmentX[tail - 1];
 		newY[newY.length - 1] = 2 * segmentY[tail] - segmentY[tail - 1];
 
-		// Use the larger arrays for the snake's body.
+		// make the array for the snakes body longer
 		segmentX = newX;
 		segmentY = newY;
 
 	}
 
-	//checks the location of the head
+	// returns x and y position of snakes head
 	public int getHeadX() {
 		return segmentX[0];
 	}
