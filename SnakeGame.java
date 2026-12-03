@@ -67,6 +67,26 @@ public class SnakeGame {
 		}
 	}
 
+
+
+	//check if both snakes collided
+	public void checkSnakeCollision(){
+	for (int i = 0; i < player1.getSegmentLengthX(); i++)
+		for (int j = 0; j < player2.getSegmentLengthX(); j++){
+			int x1 = player1.getBodyX(i);
+			int y1 = player1.getBodyY(i);
+			int x2 = player2.getBodyX(j);
+			int y2 = player2.getBodyY(j);
+
+			if (x1 < x2 + 30 && x1 + 30 > x2 && y1 < y2 + 30 && y1 + 30 > y2){
+				gameOn = false;
+				gameOff = true;
+				gameEnded = true;
+			}
+		}
+
+	}
+
 	// Update the countdown and move both snakes while the game is running.
 	public void update() {
 		if (!gameOn) {
@@ -91,6 +111,7 @@ public class SnakeGame {
 
 		player1.move();
 		player2.move();
+		checkSnakeCollision();
 
 		int points = player1.checkAppleEat(apples);
 		if (points != 0) {

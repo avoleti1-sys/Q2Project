@@ -122,6 +122,23 @@ public class Player1 {
 		return segmentY[0];
 	}
 
+	public int getBodyX(int segment){
+		return segmentX[segment];
+	}
+
+	public int getBodyY(int segment){
+		return segmentY[segment];
+	}
+
+	//returns the segment length of the snake
+	public int getSegmentLengthX(){
+		return segmentX.length;
+	}
+
+	public int getSegmentLengthY(){
+		return segmentY.length;
+	}
+
 
     
 }
