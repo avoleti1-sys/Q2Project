@@ -29,60 +29,27 @@ public class Apple {
 
 	// Draw a red apple with its stem, leaf, and highlight.
 	public void drawApple(Graphics g, int x, int y) {
-		// Stem and leaf 
-		g.setColor(new Color(105, 65, 35));
-		g.fillRect(x + 12, y - 9, 4, 14);
+		//draw the body
+		g.setColor(new Color(235, 74, 56));
+		g.fillOval(x, y, 20, 30);
+		g.fillOval(x + 14, y, 20, 30);
 
-		g.setColor(new Color(55, 145, 55));
-		int[] leafX = {x + 15, x + 27, x + 25, x + 16};
-		int[] leafY = {y - 6, y - 12, y - 5, y - 2};
-		g.fillPolygon(leafX, leafY, 4);
-		g.setColor(new Color(35, 105, 40));
-		g.drawLine(x + 16, y - 3, x + 25, y - 9);
-
-		// apple body
-		g.setColor(new Color(205, 25, 35));
-		g.fillOval(x, y, 20, 25);
-		g.fillOval(x + 14, y, 20, 25);
-		int[] bodyX = {x + 3, x + 30, x + 26, x + 17, x + 7};
-		int[] bodyY = {y + 14, y + 14, y + 27, y + 32, y + 27};
-		g.fillPolygon(bodyX, bodyY, 5);
-
-		// red highlight
-		g.setColor(new Color(255, 115, 115));
-		g.fillOval(x + 6, y + 6, 4, 10);
+		//draw the stem
+		g.setColor(new Color(150, 75, 0));
+		g.fillRect(x + 15, y - 8, 4, 12);
 	}
 
 
 	// Draw a rotten apple with brown coloring and spots.
 	public void drawBadApple(Graphics g, int x, int y){
-        // stem and leaves
-		g.setColor(new Color(75, 48, 30));
-		g.fillRect(x + 12, y - 8, 4, 12);
-		g.setColor(new Color(105, 105, 45));
-		int[] leafX = {x + 15, x + 25, x + 28, x + 19};
-		int[] leafY = {y - 5, y - 10, y - 3, y - 1};
-		g.fillPolygon(leafX, leafY, 4);
-		g.setColor(new Color(72, 76, 35));
-		g.drawLine(x + 16, y - 3, x + 26, y - 8);
+		//draw the body
+		g.setColor(new Color(101, 67, 33));
+		g.fillOval(x, y, 20, 30);
+		g.fillOval(x + 14, y, 20, 30);
 
-		// The apple body 
-		g.setColor(new Color(112, 91, 43));
-		g.fillOval(x, y, 20, 25);
-		g.fillOval(x + 14, y, 20, 25);
-		int[] bodyX = {x + 3, x + 30, x + 26, x + 17, x + 7};
-		int[] bodyY = {y + 14, y + 14, y + 27, y + 32, y + 27};
-		g.fillPolygon(bodyX, bodyY, 5);
-
-		// rotten spots
-		g.setColor(new Color(73, 67, 35));
-		g.fillOval(x + 5, y + 7, 7, 5);
-		g.fillOval(x + 19, y + 5, 8, 7);
-		g.fillOval(x + 14, y + 19, 11, 7);
-		g.setColor(new Color(145, 119, 57));
-		g.fillOval(x + 6, y + 18, 5, 4);
-		g.setColor(new Color(54, 63, 34));
-		g.fillOval(x + 23, y + 14, 3, 3);
+		//draw the stem
+		g.setColor(new Color(150, 75, 0));
+		g.fillRect(x + 15, y - 8, 4, 12);
     }
 
 	// Return one coordinate for a regular or rotten apple.

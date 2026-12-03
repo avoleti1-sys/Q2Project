@@ -2,7 +2,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Player1 {
-	// Segment 0 is the head; each index stores one segment's position.
+	// Segment 0 is the head
 	private int[] segmentX;
 	private int[] segmentY;
 	private int directionX;
@@ -10,7 +10,7 @@ public class Player1 {
 	private int segmentSize = 30;
 	private Color snakeColor;
 
-	// Set up a snake with a starting position, direction, and color.
+	// constructor
 	public Player1(int startX, int startY, int directionX, Color snakeColor) {
 		this.directionX = directionX;
 		this.snakeColor = snakeColor;
@@ -22,8 +22,9 @@ public class Player1 {
 		}
 	}
 
-	// Set the direction, ignoring a turn directly back into the snake's body.
+	// sets the direction of the snake
 	public void setDirection(int x, int y) {
+		//doesnt allow snake to turn into itself
 		if (x == -directionX && y == -directionY) {
             return;
         }
@@ -31,12 +32,12 @@ public class Player1 {
 		directionY = y;
 	}
 
-	// Move the head and make each body segment follow the one ahead of it.
+	// move head fowards and have each body part follow
 	public void move() {
 		int nextX = segmentX[0] + directionX * segmentSize;
 		int nextY = segmentY[0] + directionY * segmentSize;
 
-		// Keep the snake inside the 800-by-600 game area.
+		// keeps snake in boundaries
 		if (nextX < 0 || nextX + segmentSize > 800 || nextY < 0 || nextY + segmentSize > 600) {
 			return;
 		}
@@ -49,7 +50,7 @@ public class Player1 {
 		segmentY[0] = nextY;
 	}
 
-	// Check whether the head touches an apple, move it, and return its point value.
+	// checks whether snake is touching apple
 	public int checkAppleEat(Apple apples) {
 		for (int i = 0; i < 5; i++) {
 			int appleX = apples.getAppleX(i, false);
