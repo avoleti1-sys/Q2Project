@@ -53,21 +53,28 @@ public class Player1 {
 	// checks whether snake is touching apple
 	public int checkAppleEat(Apple apples) {
 		for (int i = 0; i < 5; i++) {
-			int appleX = apples.getAppleX(i, false);
-			int appleY = apples.getAppleY(i, false);
+			int appleX = apples.getAppleX(i, false, false);
+			int appleY = apples.getAppleY(i, false, false);
 			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX && segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
-				apples.moveApple(i, false);
+				apples.moveApple(i, false, false);
 				return 1;
 			}
 		}
 
-		for (int i = 0; i < 5; i++) {
-			int appleX = apples.getAppleX(i, true);
-			int appleY = apples.getAppleY(i, true);
+		for (int i = 0; i < 4; i++) {
+			int appleX = apples.getAppleX(i, true, false);
+			int appleY = apples.getAppleY(i, true, false);
 			if (segmentX[0] < appleX + 34 && segmentX[0] + segmentSize > appleX && segmentY[0] < appleY + 32 && segmentY[0] + segmentSize > appleY) {
-				apples.moveApple(i, true);
+				apples.moveApple(i, true, false);
 				return -1;
 			}
+		}
+
+		int greenAppleX = apples.getAppleX(0, false, true);
+		int greenAppleY = apples.getAppleY(0, false, true);
+		if (segmentX[0] < greenAppleX + 34 && segmentX[0] + segmentSize > greenAppleX && segmentY[0] < greenAppleY + 32 && segmentY[0] + segmentSize > greenAppleY) {
+			apples.moveApple(0, false, true);
+			return 2;
 		}
 		return 0;
 	}

@@ -3,31 +3,39 @@ import java.awt.Graphics;
 
 // Draws an apple at the given position.
 public class Apple {
-	// Store the locations of five regular apples and five rotten apples.
+	// Store five red apples, four brown apples, and one green apple.
 	private int[] redAppleX = new int[5];
 	private int[] redAppleY = new int[5];
-	private int[] greenAppleX = new int[5];
-	private int[] greenAppleY = new int[5];
-	private int[] badAppleX = new int[5];
-	private int[] badAppleY = new int[5];
+	private int[] greenAppleX = new int[1];
+	private int[] greenAppleY = new int[1];
+	private int[] badAppleX = new int[4];
+	private int[] badAppleY = new int[4];
 
 	// Pick random positions for all the apples when the game is created.
 	public Apple() {
 		for (int i = 0; i < redAppleX.length; i++) {
 			redAppleX[i] = (int) (Math.random() * 749);
 			redAppleY[i] = 19 + (int) (Math.random() * 532);
+		}
+		for (int i = 0; i < badAppleX.length; i++) {
 			badAppleX[i] = (int) (Math.random() * 749);
 			badAppleY[i] = 19 + (int) (Math.random() * 532);
+		}
+		for (int i = 0; i < greenAppleX.length; i++) {
 			greenAppleX[i] = (int) (Math.random() * 749);
 			greenAppleY[i] = 19 + (int) (Math.random() * 532);
 		}
 	}
 
-	// Draw every regular apples and rotten apple.
+	// Draw all five red apples, four brown apples, and one green apple.
 	public void drawApples(Graphics g) {
 		for (int i = 0; i < redAppleX.length; i++) {
 			drawRedApple(g, redAppleX[i], redAppleY[i]);
+		}
+		for (int i = 0; i < badAppleX.length; i++) {
 			drawBadApple(g, badAppleX[i], badAppleY[i]);
+		}
+		for (int i = 0; i < greenAppleX.length; i++) {
 			drawGreenApple(g, greenAppleX[i], greenAppleY[i]);
 		}
 	}
@@ -70,14 +78,20 @@ public class Apple {
     }
 
 	// Return one coordinate for a regular or rotten apple.
-	public int getAppleX(int index, boolean rotten) {
+	public int getAppleX(int index, boolean rotten, boolean green) {
+		if (green) {
+			return greenAppleX[index];
+		}
 		if (rotten) {
 			return badAppleX[index];
 		}
 		return redAppleX[index];
 	}
 
-	public int getAppleY(int index, boolean rotten) {
+	public int getAppleY(int index, boolean rotten, boolean green) {
+		if (green) {
+			return greenAppleY[index];
+		}
 		if (rotten) {
 			return badAppleY[index];
 		}
@@ -85,10 +99,16 @@ public class Apple {
 	}
 
 	// Give the eaten apple a new random position.
-	public void moveApple(int index, boolean rotten) {
+	public void moveApple(int index, boolean rotten, boolean green) {
 		int x = (int) (Math.random() * 749);
 		int y = 19 + (int) (Math.random() * 532);
-		if (rotten) {
+		if (green) {
+			if (x == greenAppleX[index] && y == greenAppleY[index]) {
+				x = (x + 1) % 749;
+			}
+			greenAppleX[index] = x;
+			greenAppleY[index] = y;
+		} else if (rotten) {
 			if (x == badAppleX[index] && y == badAppleY[index]) {
 				x = (x + 1) % 749;
 			}
