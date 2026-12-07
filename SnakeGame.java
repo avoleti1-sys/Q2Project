@@ -189,13 +189,17 @@ public class SnakeGame {
 
 		int points = player1.checkAppleEat(apples);
 		if (points != 0) {
-			player1.grow();
+			if (points > 0) {
+				player1.grow();
+			}
 			player1Score += points;
 		}
 
 		points = player2.checkAppleEat(apples);
 		if (points != 0) {
-			player2.grow();
+			if (points > 0) {
+				player2.grow();
+			}
 			player2Score += points;
 		}
 	}
@@ -268,8 +272,50 @@ public class SnakeGame {
 		g.drawString(text, centerX - textWidth / 2, y);
 	}
 
-	// Draw the grass background behind the flowers and game objects.
+	// draw the background depending on which level
 	private void drawMeadow(Graphics g) {
+		if (level2on) {
+			//draws desert background for level 2
+			g.setColor(new Color(222, 184, 112));
+			g.fillRect(0, 0, 800, 600);
+			g.setColor(new Color(235, 199, 130));
+			g.fillOval(-110, 310, 520, 250);
+			g.fillOval(370, 265, 600, 260);
+			g.setColor(new Color(210, 164, 91));
+			g.fillOval(110, 405, 500, 260);
+			g.fillOval(560, 350, 360, 330);
+			g.setColor(new Color(255, 218, 90));
+			g.fillOval(665, 45, 70, 70);
+			//draws cactus
+			g.setColor(new Color(41, 122, 65));
+			g.fillRect(127, 415, 20, 82);
+			g.fillRect(109, 439, 30, 12);
+			g.fillRect(135, 458, 30, 12);
+			g.fillRect(397, 455, 20, 82);
+			g.fillRect(379, 479, 30, 12);
+			g.fillRect(405, 498, 30, 12);
+			g.fillRect(662, 270, 20, 82);
+			g.fillRect(644, 294, 30, 12);
+			g.fillRect(670, 313, 30, 12);
+			return;
+		} else if (level3on){
+			//draws the ice slab background for level 3
+			g.setColor(new Color(167, 218, 240));
+			g.fillRect(0, 0, 800, 600);
+			g.setColor(new Color(220, 243, 255));
+			g.fillRect(0, 0, 245, 190);
+			g.fillRect(275, 0, 210, 190);
+			g.fillRect(515, 0, 285, 190);
+			g.fillRect(0, 220, 245, 170);
+			g.fillRect(275, 220, 210, 170);
+			g.fillRect(515, 220, 285, 170);
+			g.fillRect(0, 420, 245, 180);
+			g.fillRect(275, 420, 210, 180);
+			g.fillRect(515, 420, 285, 180);
+			return;
+		}
+
+		
 		g.setColor(new Color(105, 178, 87));
 		g.fillRect(0, 0, 800, 600);
 		g.setColor(new Color(116, 187, 94));
