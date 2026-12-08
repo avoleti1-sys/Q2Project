@@ -55,8 +55,9 @@ public class SnakeGame {
 		lastLevelWinner = 0;
 	}
 
-	// Start the game with Space, or set a player's direction from a key code.
+	
 	public void handleKeyPress(int keyCode) {
+		//space key starts levels
 		if (keyCode == 32 && startscreenon) {
 			startLevel(1);
 		} else if (keyCode == 32 && transition1on) {
@@ -64,23 +65,37 @@ public class SnakeGame {
 		} else if (keyCode == 32 && transition2on) {
 			startLevel(3);
 		} else if (level1on || level2on || level3on) {
+			//wasd and arrow keys control each snake
 			if (keyCode == 87) {
 				player1.setDirection(0, -1);
-			} else if (keyCode == 65) {
+			} else if (keyCode == 65){
 				player1.setDirection(-1, 0);
 			} else if (keyCode == 83) {
 				player1.setDirection(0, 1);
 			} else if (keyCode == 68) {
 				player1.setDirection(1, 0);
-			} else if (keyCode == 38) {
+			} else if (keyCode == 38){
 				player2.setDirection(0, -1);
 			} else if (keyCode == 37) {
 				player2.setDirection(-1, 0);
-			} else if (keyCode == 40) {
+			} else if (keyCode == 40){
 				player2.setDirection(0, 1);
 			} else if (keyCode == 39) {
 				player2.setDirection(1, 0);
+			} else if (keyCode == 57) {
+				//test key for skipping levels
+				testKey();
 			}
+		}
+	}
+
+	private void testKey(){
+		if (level1on){
+			finishLevel();
+			startLevel(2);
+		} else if (level2on){
+			finishLevel();
+			startLevel(3);
 		}
 	}
 
