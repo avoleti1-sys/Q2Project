@@ -168,9 +168,9 @@ public class SnakeGame {
 
 	private String getLastLevelWinnerText() {
 		if (lastLevelWinner == 1) {
-			return "Player 1 won level " + currentLevel;
+			return "Green snake won level " + currentLevel;
 		} else if (lastLevelWinner == 2) {
-			return "Player 2 won level " + currentLevel;
+			return "Red snake won level " + currentLevel;
 		}
 		return "Level " + currentLevel + " was a tie";
 	}
