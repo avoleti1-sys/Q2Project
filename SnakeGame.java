@@ -221,7 +221,7 @@ public class SnakeGame {
 
 	// Draw the start screen, game elements and timer, and end screen
 	public void draw(Graphics g) {
-		drawMeadow(g);
+		drawBackground(g);
 		if (endScreenon) {
 			g.setColor(new Color(0, 0, 0));
 			g.fillRect(0, 0, 800, 600);
@@ -252,9 +252,7 @@ public class SnakeGame {
 			return;
 		}
 
-		for (Flower flower : flowers) {
-			flower.draw(g);
-		}
+		
 
 		if (startscreenon) {
 			g.setColor(new Color(35, 85, 43));
@@ -283,7 +281,7 @@ public class SnakeGame {
 	}
 
 	// draw the background depending on which level
-	private void drawMeadow(Graphics g) {
+	private void drawBackground(Graphics g) {
 		if (level2on) {
 			//draws desert background for level 2
 			g.setColor(new Color(222, 184, 112));
@@ -334,5 +332,8 @@ public class SnakeGame {
 		g.setColor(new Color(95, 168, 79));
 		g.fillOval(110, 370, 500, 260);
 		g.fillOval(560, -120, 360, 330);
+		for (Flower flower : flowers) {
+			flower.draw(g);
+		}
 	}
 }
