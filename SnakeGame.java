@@ -244,17 +244,17 @@ public class SnakeGame {
 		if (startscreenon) {
 			g.setColor(new Color(35, 85, 43));
 			g.setFont(new Font("Arial", Font.BOLD, 64));
-			drawCenteredText(g, "Snake", 400, 105);
+			g.drawString("Snake", 320, 105);
 			g.setFont(new Font("Arial", Font.PLAIN, 20));
-			drawCenteredText(g, "Instructions", 400, 190);
+			g.drawString("Instructions", 344, 190);
 			g.setFont(new Font("Arial", Font.PLAIN, 16));
-			drawCenteredText(g, "Green snake: move with W, A, S, D", 400, 235);
-			drawCenteredText(g, "Red snake: move with the arrow keys", 400, 265);
-			drawCenteredText(g, "Eat a regular apple to gain 1 point.", 400, 310);
-			drawCenteredText(g, "Eat a rotten apple to lose 1 point.", 400, 340);
-			drawCenteredText(g, "Each level lasts 30 seconds or ends when the snakes collide.", 400, 385);
+			g.drawString("Green snake: move with W, A, S, D", 280, 235);
+			g.drawString("Red snake: move with the arrow keys", 280, 265);
+			g.drawString("Eat a regular apple to gain 1 point.", 276, 310);
+			g.drawString("Eat a rotten apple to lose 1 point.", 278, 340);
+			g.drawString("Each level lasts 30 seconds or ends when the snakes collide.", 120, 385);
 			g.setFont(new Font("Arial", Font.BOLD, 20));
-			drawCenteredText(g, "Press Space to start", 400, 455);
+			g.drawString("Press Space to start", 320, 455);
 		} else if (level1on || level2on || level3on) {
 			apples.drawApples(g);
 			player1.draw(g);
@@ -265,11 +265,6 @@ public class SnakeGame {
 			g.drawString("Green Score: " + player1Score, 20, 65);
 			g.drawString("Red Score: " + player2Score, 20, 95);
 		}
-	}
-
-	private void drawCenteredText(Graphics g, String text, int centerX, int y) {
-		int textWidth = g.getFontMetrics().stringWidth(text);
-		g.drawString(text, centerX - textWidth / 2, y);
 	}
 
 	// draw the background depending on which level
