@@ -4,12 +4,11 @@ import java.awt.Dimension;
 import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
-// Displays the game and forwards keyboard input to SnakeGame.
+
 public class Screen extends JPanel implements KeyListener {
-	// SnakeGame handles the game state and drawing.
 	private SnakeGame game;
 
-	// Create the game and register this panel to receive key presses.
+	
 	public Screen() {
 		setLayout(null);
 		setFocusable(true);
@@ -30,7 +29,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	@Override
 	public void keyPressed(KeyEvent e) {
-		// Pass the pressed key to the game logic and redraw the screen.
+		//checks for keys pressed
 		game.handleKeyPress(e.getKeyCode());
 		repaint();
 	}

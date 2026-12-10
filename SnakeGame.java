@@ -154,6 +154,9 @@ public class SnakeGame {
 		} else {
 			lastLevelWinner = 0;
 		}
+
+
+		
 		if (currentLevel == 1) {
 			level1Winner = lastLevelWinner;
 		} else if (currentLevel == 2) {
@@ -233,12 +236,30 @@ public class SnakeGame {
 			g.setFont(new Font("Arial", Font.BOLD, 24));
 			g.drawString("Level Winners", 315, 180);
 			g.setFont(new Font("Arial", Font.PLAIN, 20));
-			String result1 = level1Winner == 1 ? "Green snake won"
-				: level1Winner == 2 ? "Red snake won" : "Tie";
-			String result2 = level2Winner == 1 ? "Green snake won"
-				: level2Winner == 2 ? "Red snake won" : "Tie";
-			String result3 = level3Winner == 1 ? "Green snake won"
-				: level3Winner == 2 ? "Red snake won" : "Tie";
+			String result1;
+			if (level1Winner == 1) {
+				result1 = "Green snake won";
+			} else if (level1Winner == 2) {
+				result1 = "Red snake won";
+			} else {
+				result1 = "Tie";
+			}
+			String result2;
+			if (level2Winner == 1) {
+				result2 = "Green snake won";
+			} else if (level2Winner == 2) {
+				result2 = "Red snake won";
+			} else {
+				result2 = "Tie";
+			}
+			String result3;
+			if (level3Winner == 1) {
+				result3 = "Green snake won";
+			} else if (level3Winner == 2) {
+				result3 = "Red snake won";
+			} else {
+				result3 = "Tie";
+			}
 			g.drawString("Level 1: " + result1, 300, 235);
 			g.drawString("Level 2: " + result2, 300, 280);
 			g.drawString("Level 3: " + result3, 300, 325);
