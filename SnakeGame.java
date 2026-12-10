@@ -147,8 +147,6 @@ public class SnakeGame {
 
 		int levelPoints1 = player1Score - levelStartScore1;
 		int levelPoints2 = player2Score - levelStartScore2;
-		int player1LevelScores[currentLevel - 1] = levelPoints1;
-		int player2LevelScores[currentLevel - 1] = levelPoints2;
 		if (levelPoints1 > levelPoints2) {
 			lastLevelWinner = 1;
 		} else if (levelPoints2 > levelPoints1) {
