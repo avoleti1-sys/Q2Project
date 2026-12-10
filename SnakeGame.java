@@ -3,9 +3,9 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 
-// Stores the game state and runs the game logic.
+
 public class SnakeGame {
-	// Game objects and current timer, scores, and game state.
+	
 	private Apple apples;
 	private Flower[] flowers;
 	private Player1 player1;
@@ -25,9 +25,11 @@ public class SnakeGame {
 	private int levelStartScore1;
 	private int levelStartScore2;
 	private int lastLevelWinner;
-	
+	private int level1Winner;
+	private int level2Winner;
+	private int level3Winner;
 
-	// Create the game objects and set the game to its start screen.
+	//constructor
 	public SnakeGame() {
 		apples = new Apple();
 		flowers = new Flower[5];
@@ -55,7 +57,6 @@ public class SnakeGame {
 		lastLevelWinner = 0;
 	}
 
-	
 	public void handleKeyPress(int keyCode) {
 		//space key starts levels
 		if (keyCode == 32 && startscreenon) {
@@ -96,27 +97,27 @@ public class SnakeGame {
 		} else if (level2on){
 			finishLevel();
 			startLevel(3);
+		} else if (level3on) {
+			finishLevel();
+
 		}
 	}
-
-
 
 	//check if both snakes collided
 	public void checkSnakeCollision(){
-	for (int i = 0; i < player1.getSegmentLengthX(); i++) {
-		for (int j = 0; j < player2.getSegmentLengthX(); j++) {
-			int x1 = player1.getBodyX(i);
-			int y1 = player1.getBodyY(i);
-			int x2 = player2.getBodyX(j);
-			int y2 = player2.getBodyY(j);
+		for (int i = 0; i < player1.getSegmentLengthX(); i++) {
+			for (int j = 0; j < player2.getSegmentLengthX(); j++) {
+				int x1 = player1.getBodyX(i);
+				int y1 = player1.getBodyY(i);
+				int x2 = player2.getBodyX(j);
+				int y2 = player2.getBodyY(j);
 
-			if (x1 < x2 + 30 && x1 + 30 > x2 && y1 < y2 + 30 && y1 + 30 > y2){
-				finishLevel();
-				return;
+				if (x1 < x2 + 30 && x1 + 30 > x2 && y1 < y2 + 30 && y1 + 30 > y2) {
+					finishLevel();
+					return;
+				}
 			}
 		}
-	}
-
 	}
 
 	//reset everything to start the next level
@@ -146,12 +147,21 @@ public class SnakeGame {
 
 		int levelPoints1 = player1Score - levelStartScore1;
 		int levelPoints2 = player2Score - levelStartScore2;
+		int player1LevelScores[currentLevel - 1] = levelPoints1;
+		int player2LevelScores[currentLevel - 1] = levelPoints2;
 		if (levelPoints1 > levelPoints2) {
 			lastLevelWinner = 1;
 		} else if (levelPoints2 > levelPoints1) {
 			lastLevelWinner = 2;
 		} else {
 			lastLevelWinner = 0;
+		}
+		if (currentLevel == 1) {
+			level1Winner = lastLevelWinner;
+		} else if (currentLevel == 2) {
+			level2Winner = lastLevelWinner;
+		} else {
+			level3Winner = lastLevelWinner;
 		}
 
 		level1on = false;
@@ -177,9 +187,6 @@ public class SnakeGame {
 
 	// update timer and move players
 	public void update() {
-		if (!(level1on || level2on || level3on)) {
-			return;
-		}
 
 		if (watch.hasTimePassed(30)) {
 			timeRemaining = 0;
@@ -198,9 +205,6 @@ public class SnakeGame {
 		player1.move();
 		player2.move();
 		checkSnakeCollision();
-		if (!(level1on || level2on || level3on)) {
-			return;
-		}
 
 		int points = player1.checkAppleEat(apples);
 		if (points != 0) {
@@ -219,7 +223,7 @@ public class SnakeGame {
 		}
 	}
 
-	// Draw the start screen, game elements and timer, and end screen
+	
 	public void draw(Graphics g) {
 		drawBackground(g);
 		if (endScreenon) {
@@ -227,17 +231,19 @@ public class SnakeGame {
 			g.fillRect(0, 0, 800, 600);
 			g.setColor(new Color(255, 255, 255));
 			g.setFont(new Font("Arial", Font.BOLD, 36));
-			g.drawString("Game Over", 315, 250);
-			g.setFont(new Font("Arial", Font.PLAIN, 24));
-			String winner;
-			if (player1Score > player2Score){
-				winner = "Player 1 wins";
-			} else if (player2Score > player1Score){
-				winner = "Player 2 wins";
-			} else {
-				winner = "Both players tied";
-			}
-			g.drawString(winner, 310, 300);
+			g.drawString("Game Over", 315, 115);
+			g.setFont(new Font("Arial", Font.BOLD, 24));
+			g.drawString("Level Winners", 315, 180);
+			g.setFont(new Font("Arial", Font.PLAIN, 20));
+			String result1 = level1Winner == 1 ? "Green snake won"
+				: level1Winner == 2 ? "Red snake won" : "Tie";
+			String result2 = level2Winner == 1 ? "Green snake won"
+				: level2Winner == 2 ? "Red snake won" : "Tie";
+			String result3 = level3Winner == 1 ? "Green snake won"
+				: level3Winner == 2 ? "Red snake won" : "Tie";
+			g.drawString("Level 1: " + result1, 300, 235);
+			g.drawString("Level 2: " + result2, 300, 280);
+			g.drawString("Level 3: " + result3, 300, 325);
 			return;
 		}
 
@@ -251,8 +257,6 @@ public class SnakeGame {
 			g.drawString("Press Space to start level " + (currentLevel + 1), 220, 310);
 			return;
 		}
-
-		
 
 		if (startscreenon) {
 			g.setColor(new Color(35, 85, 43));
