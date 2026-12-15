@@ -11,6 +11,11 @@ public class SnakeGame {
 	private Player1 player1;
 	private Player1 player2;
 	private StopWatch watch;
+	private StopWatch player1TurnWatch = new StopWatch();
+	private StopWatch player2TurnWatch = new StopWatch();
+	private int player1NextDirectionX, player1NextDirectionY;
+	private int player2NextDirectionX, player2NextDirectionY;
+	private boolean player1TurnPending, player2TurnPending;
 	private int timeRemaining;
 	private int player1Score;
 	private int player2Score;
@@ -68,25 +73,44 @@ public class SnakeGame {
 		} else if (level1on || level2on || level3on) {
 			//wasd and arrow keys control each snake
 			if (keyCode == 87) {
-				player1.setDirection(0, -1);
+				setPlayerDirection(player1, 0, -1, true);
 			} else if (keyCode == 65){
-				player1.setDirection(-1, 0);
+				setPlayerDirection(player1, -1, 0, true);
 			} else if (keyCode == 83) {
-				player1.setDirection(0, 1);
+				setPlayerDirection(player1, 0, 1, true);
 			} else if (keyCode == 68) {
-				player1.setDirection(1, 0);
+				setPlayerDirection(player1, 1, 0, true);
 			} else if (keyCode == 38){
-				player2.setDirection(0, -1);
+				setPlayerDirection(player2, 0, -1, false);
 			} else if (keyCode == 37) {
-				player2.setDirection(-1, 0);
+				setPlayerDirection(player2, -1, 0, false);
 			} else if (keyCode == 40){
-				player2.setDirection(0, 1);
+				setPlayerDirection(player2, 0, 1, false);
 			} else if (keyCode == 39) {
-				player2.setDirection(1, 0);
+				setPlayerDirection(player2, 1, 0, false);
 			} else if (keyCode == 57) {
 				//test key for skipping levels
 				testKey();
 			}
+		}
+	}
+
+	private void setPlayerDirection(Player1 player, int x, int y, boolean greenPlayer) {
+		if (currentLevel != 3) {
+			player.setDirection(x, y);
+			return;
+		}
+
+		if (greenPlayer) {
+			player1NextDirectionX = x;
+			player1NextDirectionY = y;
+			player1TurnPending = true;
+			player1TurnWatch.start();
+		} else {
+			player2NextDirectionX = x;
+			player2NextDirectionY = y;
+			player2TurnPending = true;
+			player2TurnWatch.start();
 		}
 	}
 
@@ -136,6 +160,8 @@ public class SnakeGame {
 		levelStartScore1 = 0;
 		levelStartScore2 = 0;
 		timeRemaining = 30;
+		player1TurnPending = false;
+		player2TurnPending = false;
 		watch.start();
 	}
 
@@ -201,6 +227,15 @@ public class SnakeGame {
 			} else {
 				break;
 			}
+		}
+
+		if (level3on && player1TurnPending && player1TurnWatch.hasTimePassed(0.5)) {
+			player1.setDirection(player1NextDirectionX, player1NextDirectionY);
+			player1TurnPending = false;
+		}
+		if (level3on && player2TurnPending && player2TurnWatch.hasTimePassed(0.5)) {
+			player2.setDirection(player2NextDirectionX, player2NextDirectionY);
+			player2TurnPending = false;
 		}
 
 		player1.move();
