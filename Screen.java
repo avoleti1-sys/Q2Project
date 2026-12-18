@@ -48,7 +48,7 @@ public class Screen extends JPanel implements KeyListener {
 				Thread.currentThread().interrupt();
 				break;
 			}
-			// update game to check for collisions
+			// update game 
 			game.update();
 			repaint();
 		}

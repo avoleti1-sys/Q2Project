@@ -252,11 +252,11 @@ public class SnakeGame {
 			}
 		}
 
-		if (level3on && player1TurnPending && player1TurnWatch.hasTimePassed(0.5)) {
+		if (level3on && player1TurnPending && player1TurnWatch.hasTimePassed(0.15)) {
 			player1.setDirection(player1NextDirectionX, player1NextDirectionY);
 			player1TurnPending = false;
 		}
-		if (level3on && player2TurnPending && player2TurnWatch.hasTimePassed(0.5)) {
+		if (level3on && player2TurnPending && player2TurnWatch.hasTimePassed(0.15)) {
 			player2.setDirection(player2NextDirectionX, player2NextDirectionY);
 			player2TurnPending = false;
 		}
