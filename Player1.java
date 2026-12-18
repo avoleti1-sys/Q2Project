@@ -52,6 +52,7 @@ public class Player1 {
 
 	// checks whether snake is touching apple
 	public int checkAppleEat(Apple apples) {
+		//checks for red apple
 		for (int i = 0; i < 5; i++) {
 			int appleX = apples.getAppleX(i, false, false);
 			int appleY = apples.getAppleY(i, false, false);
@@ -60,7 +61,7 @@ public class Player1 {
 				return 1;
 			}
 		}
-
+		//checks for rotten apple
 		for (int i = 0; i < 4; i++) {
 			int appleX = apples.getAppleX(i, true, false);
 			int appleY = apples.getAppleY(i, true, false);
@@ -69,12 +70,14 @@ public class Player1 {
 				return -1;
 			}
 		}
-
-		int greenAppleX = apples.getAppleX(0, false, true);
-		int greenAppleY = apples.getAppleY(0, false, true);
-		if (segmentX[0] < greenAppleX + 34 && segmentX[0] + segmentSize > greenAppleX && segmentY[0] < greenAppleY + 32 && segmentY[0] + segmentSize > greenAppleY) {
-			apples.moveApple(0, false, true);
-			return 2;
+		//checks for green apple
+		for (int i = 0; i < 1; i++) {
+			int greenAppleX = apples.getAppleX(i, false, true);
+			int greenAppleY = apples.getAppleY(i, false, true);
+			if (segmentX[0] < greenAppleX + 34 && segmentX[0] + segmentSize > greenAppleX && segmentY[0] < greenAppleY + 32 && segmentY[0] + segmentSize > greenAppleY) {
+				apples.moveApple(i, false, true);
+				return 2;
+			}
 		}
 		return 0;
 	}
@@ -114,7 +117,7 @@ public class Player1 {
 		newX[newX.length - 1] = 2 * segmentX[tail] - segmentX[tail - 1];
 		newY[newY.length - 1] = 2 * segmentY[tail] - segmentY[tail - 1];
 
-		// make the array for the snakes body longer
+		//makes a new array for the longer snake
 		segmentX = newX;
 		segmentY = newY;
 

@@ -30,7 +30,7 @@ public class Screen extends JPanel implements KeyListener {
 	@Override
 	public void keyPressed(KeyEvent e) {
 		//checks for keys pressed
-		game.handleKeyPress(e.getKeyCode());
+		game.keyPress(e.getKeyCode());
 		
 	}
 

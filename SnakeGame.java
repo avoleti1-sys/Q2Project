@@ -62,9 +62,11 @@ public class SnakeGame {
 		lastLevelWinner = 0;
 	}
 
-	public void handleKeyPress(int keyCode) {
-		//space key starts levels
-		if (keyCode == 32 && startscreenon) {
+	public void keyPress(int keyCode) {
+		//space key starts or restarts the game
+		if (keyCode == 32 && endScreenon) {
+			restartGame();
+		} else if (keyCode == 32 && startscreenon) {
 			startLevel(1);
 		} else if (keyCode == 32 && transition1on) {
 			startLevel(2);
@@ -73,21 +75,21 @@ public class SnakeGame {
 		} else if (level1on || level2on || level3on) {
 			//wasd and arrow keys control each snake
 			if (keyCode == 87) {
-				setPlayerDirection(player1, 0, -1, true);
+				setDirection(player1, 0, -1, true);
 			} else if (keyCode == 65){
-				setPlayerDirection(player1, -1, 0, true);
+				setDirection(player1, -1, 0, true);
 			} else if (keyCode == 83) {
-				setPlayerDirection(player1, 0, 1, true);
+				setDirection(player1, 0, 1, true);
 			} else if (keyCode == 68) {
-				setPlayerDirection(player1, 1, 0, true);
+				setDirection(player1, 1, 0, true);
 			} else if (keyCode == 38){
-				setPlayerDirection(player2, 0, -1, false);
+				setDirection(player2, 0, -1, false);
 			} else if (keyCode == 37) {
-				setPlayerDirection(player2, -1, 0, false);
+				setDirection(player2, -1, 0, false);
 			} else if (keyCode == 40){
-				setPlayerDirection(player2, 0, 1, false);
+				setDirection(player2, 0, 1, false);
 			} else if (keyCode == 39) {
-				setPlayerDirection(player2, 1, 0, false);
+				setDirection(player2, 1, 0, false);
 			} else if (keyCode == 57) {
 				//test key for skipping levels
 				testKey();
@@ -95,22 +97,35 @@ public class SnakeGame {
 		}
 	}
 
-	private void setPlayerDirection(Player1 player, int x, int y, boolean greenPlayer) {
+	private void restartGame() {
+		apples = new Apple();
+		level1Winner = 0;
+		level2Winner = 0;
+		level3Winner = 0;
+		lastLevelWinner = 0;
+		startLevel(1);
+	}
+
+	private void setDirection(Player1 player, int x, int y, boolean greenPlayer) {
 		if (currentLevel != 3) {
 			player.setDirection(x, y);
 			return;
 		}
 
 		if (greenPlayer) {
-			player1NextDirectionX = x;
-			player1NextDirectionY = y;
-			player1TurnPending = true;
-			player1TurnWatch.start();
+			if (!player1TurnPending) {
+				player1NextDirectionX = x;
+				player1NextDirectionY = y;
+				player1TurnPending = true;
+				player1TurnWatch.start();
+			}
 		} else {
-			player2NextDirectionX = x;
-			player2NextDirectionY = y;
-			player2TurnPending = true;
-			player2TurnWatch.start();
+			if (!player2TurnPending) {
+				player2NextDirectionX = x;
+				player2NextDirectionY = y;
+				player2TurnPending = true;
+				player2TurnWatch.start();
+			}
 		}
 	}
 
@@ -128,7 +143,7 @@ public class SnakeGame {
 	}
 
 	//check if both snakes collided
-	public void checkSnakeCollision(){
+	public void checkCollision(){
 		for (int i = 0; i < player1.getSegmentLengthX(); i++) {
 			for (int j = 0; j < player2.getSegmentLengthX(); j++) {
 				int x1 = player1.getBodyX(i);
@@ -146,12 +161,20 @@ public class SnakeGame {
 
 	//reset everything to start the next level
 	private void startLevel(int level) {
-		level1on = level == 1;
-		level2on = level == 2;
-		level3on = level == 3;
+		level1on = false;
+		level2on = false;
+		level3on = false;
+		if (level == 1) {
+			level1on = true;
+		} else if (level == 2) {
+			level2on = true;
+		} else if (level == 3) {
+			level3on = true;
+		}
 		transition1on = false;
 		transition2on = false;
 		startscreenon = false;
+		endScreenon = false;
 		currentLevel = level;
 		player1 = new Player1(100, 100, -1, new Color(20, 120, 45));
 		player2 = new Player1(670, 450, 1, new Color(190, 35, 35));
@@ -203,7 +226,7 @@ public class SnakeGame {
 		}
 	}
 
-	private String getLastLevelWinnerText() {
+	private String winnerText() {
 		if (lastLevelWinner == 1) {
 			return "Green snake won level " + currentLevel;
 		} else if (lastLevelWinner == 2) {
@@ -240,7 +263,7 @@ public class SnakeGame {
 
 		player1.move();
 		player2.move();
-		checkSnakeCollision();
+		checkCollision();
 
 		int points = player1.checkAppleEat(apples);
 		if (points != 0) {
@@ -262,6 +285,7 @@ public class SnakeGame {
 	
 	public void draw(Graphics g) {
 		drawBackground(g);
+		//draws end screen 
 		if (endScreenon) {
 			g.setColor(new Color(0, 0, 0));
 			g.fillRect(0, 0, 800, 600);
@@ -298,20 +322,24 @@ public class SnakeGame {
 			g.drawString("Level 1: " + result1, 300, 235);
 			g.drawString("Level 2: " + result2, 300, 280);
 			g.drawString("Level 3: " + result3, 300, 325);
+			g.setFont(new Font("Arial", Font.PLAIN, 20));
+			g.drawString("Press Space to play again", 280, 400);
 			return;
 		}
 
+		//draws transition screen 
 		if (transition1on || transition2on) {
 			g.setColor(new Color(0, 0, 0));
 			g.fillRect(0, 0, 800, 600);
 			g.setColor(new Color(255, 255, 255));
 			g.setFont(new Font("Arial", Font.BOLD, 32));
-			g.drawString(getLastLevelWinnerText(), 200, 250);
+			g.drawString(winnerText(), 200, 250);
 			g.setFont(new Font("Arial", Font.PLAIN, 22));
 			g.drawString("Press Space to start level " + (currentLevel + 1), 220, 310);
 			return;
 		}
 
+		//draws start screen
 		if (startscreenon) {
 			g.setColor(new Color(35, 85, 43));
 			g.setFont(new Font("Arial", Font.BOLD, 64));
@@ -326,7 +354,7 @@ public class SnakeGame {
 			g.drawString("Each level lasts 30 seconds or ends when the snakes collide.", 120, 385);
 			g.setFont(new Font("Arial", Font.BOLD, 20));
 			g.drawString("Press Space to start", 320, 455);
-		} else if (level1on || level2on || level3on) {
+		} else if (level1on || level2on || level3on) { //draws apples, players, scores, and time
 			apples.drawApples(g);
 			player1.draw(g);
 			player2.draw(g);

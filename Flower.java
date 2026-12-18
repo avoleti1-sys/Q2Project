@@ -2,13 +2,13 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Flower {
-	// Position and colors used to draw this flower.
+	//flower position and colors
 	private int x;
 	private int y;
 	private Color petals;
 	private Color center;
 
-	// Save the flower's position and colors.
+	// constructor
 	public Flower(int x, int y, Color petals, Color center) {
 		this.x = x;
 		this.y = y;
@@ -16,7 +16,7 @@ public class Flower {
 		this.center = center;
 	}
 
-	// Draw the stem, leaves, petals, and center.
+	//draw the flower
 	public void draw(Graphics g) {
 		g.setColor(new Color(48, 125, 55));
 		g.drawLine(x, y + 5, x, y + 35);
